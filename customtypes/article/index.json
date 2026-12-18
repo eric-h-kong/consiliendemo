@@ -139,6 +139,9 @@
 						},
 						"two_column_text_image_accordion": {
 							"type": "SharedSlice"
+						},
+						"two_column_text_image_links": {
+							"type": "SharedSlice"
 						}
 					}
 				}

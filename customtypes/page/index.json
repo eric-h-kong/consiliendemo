@@ -86,6 +86,9 @@
 						},
 						"full_screen_hero": {
 							"type": "SharedSlice"
+						},
+						"two_column_text_image_links": {
+							"type": "SharedSlice"
 						}
 					}
 				}

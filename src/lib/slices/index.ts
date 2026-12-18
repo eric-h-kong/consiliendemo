@@ -24,6 +24,7 @@ import RtoCalculator from './RtoCalculator/index.svelte';
 import ThreeColumnContent from './ThreeColumnContent/index.svelte';
 import TwoColumnText from './TwoColumnText/index.svelte';
 import TwoColumnTextImage from './TwoColumnTextImage/index.svelte';
+import TwoColumnTextImageLinks from './TwoColumnTextImageLinks/index.svelte';
 import TwoColumnTextImageAccordion from './TwoColumnTextImageAccordion/index.svelte';
 
 export const components = {
@@ -51,5 +52,6 @@ export const components = {
 	three_column_content: ThreeColumnContent,
 	two_column_text: TwoColumnText,
 	two_column_text_image: TwoColumnTextImage,
-	two_column_text_image_accordion: TwoColumnTextImageAccordion
+	two_column_text_image_accordion: TwoColumnTextImageAccordion,
+	two_column_text_image_links: TwoColumnTextImageLinks
 };

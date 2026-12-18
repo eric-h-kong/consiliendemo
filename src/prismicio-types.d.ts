@@ -25,14 +25,16 @@ type PickContentRelationshipFieldData<
 			TSubRelationship['customtypes'],
 			TLang
 		>;
-	} & { // Group
+	} & // Group
+	{
 		[TGroup in Extract<
 			TRelationship['fields'][number],
 			prismic.CustomTypeModelFetchGroupLevel1 | prismic.CustomTypeModelFetchGroupLevel2
 		> as TGroup['id']]: TData[TGroup['id']] extends prismic.GroupField<infer TGroupData>
 			? prismic.GroupField<PickContentRelationshipFieldData<TGroup, TGroupData, TLang>>
 			: never;
-	} & { // Other fields
+	} & // Other fields
+	{
 		[TFieldKey in Extract<TRelationship['fields'][number], string>]: TFieldKey extends keyof TData
 			? TData[TFieldKey]
 			: never;
@@ -78,7 +80,8 @@ type ArticleDocumentDataSlicesSlice =
 	| TwoColumnTextImageSlice
 	| TwoColumnTextSlice
 	| RichTextSlice
-	| TwoColumnTextImageAccordionSlice;
+	| TwoColumnTextImageAccordionSlice
+	| TwoColumnTextImageLinksSlice;
 
 /**
  * Content for Article documents
@@ -343,7 +346,8 @@ type PageDocumentDataSlicesSlice =
 	| OneColumnTextSlice
 	| TwoColumnTextImageSlice
 	| PageHeroSlice
-	| FullScreenHeroSlice;
+	| FullScreenHeroSlice
+	| TwoColumnTextImageLinksSlice;
 
 /**
  * Content for Page documents
@@ -2018,6 +2022,82 @@ export type TwoColumnTextImageAccordionSlice = prismic.SharedSlice<
 	TwoColumnTextImageAccordionSliceVariation
 >;
 
+/**
+ * Primary content in *TwoColumnTextImageLinks → Default → Primary*
+ */
+export interface TwoColumnTextImageLinksSliceDefaultPrimary {
+	/**
+	 * title field in *TwoColumnTextImageLinks → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: two_column_text_image_links.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+
+	/**
+	 * text field in *TwoColumnTextImageLinks → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: two_column_text_image_links.default.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+
+	/**
+	 * Text Left, Image Right field in *TwoColumnTextImageLinks → Default → Primary*
+	 *
+	 * - **Field Type**: Boolean
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: true
+	 * - **API ID Path**: two_column_text_image_links.default.primary.text_left_image_right
+	 * - **Documentation**: https://prismic.io/docs/fields/boolean
+	 */
+	text_left_image_right: prismic.BooleanField;
+
+	/**
+	 * image field in *TwoColumnTextImageLinks → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: two_column_text_image_links.default.primary.image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
+}
+
+/**
+ * Default variation for TwoColumnTextImageLinks Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TwoColumnTextImageLinksSliceDefault = prismic.SharedSliceVariation<
+	'default',
+	Simplify<TwoColumnTextImageLinksSliceDefaultPrimary>,
+	never
+>;
+
+/**
+ * Slice variation for *TwoColumnTextImageLinks*
+ */
+type TwoColumnTextImageLinksSliceVariation = TwoColumnTextImageLinksSliceDefault;
+
+/**
+ * TwoColumnTextImageLinks Shared Slice
+ *
+ * - **API ID**: `two_column_text_image_links`
+ * - **Description**: Two column text + image with inline green text links
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TwoColumnTextImageLinksSlice = prismic.SharedSlice<
+	'two_column_text_image_links',
+	TwoColumnTextImageLinksSliceVariation
+>;
+
 declare module '@prismicio/client' {
 	interface CreateClient {
 		(
@@ -2154,7 +2234,11 @@ declare module '@prismicio/client' {
 			TwoColumnTextImageAccordionSliceDefaultPrimaryItemItem,
 			TwoColumnTextImageAccordionSliceDefaultPrimary,
 			TwoColumnTextImageAccordionSliceVariation,
-			TwoColumnTextImageAccordionSliceDefault
+			TwoColumnTextImageAccordionSliceDefault,
+			TwoColumnTextImageLinksSlice,
+			TwoColumnTextImageLinksSliceDefaultPrimary,
+			TwoColumnTextImageLinksSliceVariation,
+			TwoColumnTextImageLinksSliceDefault
 		};
 	}
 }
